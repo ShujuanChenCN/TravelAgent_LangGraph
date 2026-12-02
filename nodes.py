@@ -66,16 +66,8 @@ def check_budget(state: TripState) -> dict:
 def human_review(state: TripState) -> dict:
     """暂时模拟人工复核通过。"""
     print("需要人工复核，预估费用：", state["estimated_cost"])
-    while True:
-        answer = input("是否通过？请输入 yes 或 no：").strip().lower()
-
-        if answer == "yes":
-            return {"review_ok": "通过"}
-
-        if answer == "no":
-            return {"review_ok": "不通过"}
-
-        print("输入无效，请输入 yes 或 no。")
+    # 假设通过
+    return {"review_ok": "通过"}
 
 
 def issue_ticket(state: TripState) -> dict:
