@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from dotenv import load_dotenv
 from openai import OpenAI
-from demos.LangGraphDemo.state import TripState
+from state import TripState
 
 # 使用当前文件所在目录，避免受运行时工作目录影响
 load_dotenv(Path(__file__).resolve().parent / ".env")
@@ -12,7 +12,7 @@ MODEL_ID = os.getenv("MODEL_ID")
 API_KEY = os.getenv("API_KEY")
 BASE_URL = os.getenv("BASE_URL")
 
-client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
+client = OpenAI(api_key=API_KEY, base_url=BASE_URL,timeout=30, max_retries=2)
 def parse_request(state: TripState) -> dict:
     """解析申请，实际项目中可以调用大模型提取信息。"""
     print("正在解析申请：", state["request"])
